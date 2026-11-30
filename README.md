@@ -6,7 +6,7 @@ CrackleHacks is Hyperlattice’s online hackathon for high school students, runn
 
 ## Run locally
 
-The site uses plain HTML, CSS, and JavaScript and requires no build step. Run this command from the repository root and open [localhost:8000](http://localhost:8000/).
+The site uses HTML, CSS, and JavaScript with no build step. The snowflake layer loads Three.js from jsDelivr and the 2D snow works without it. Run this command from the repository root and open [localhost:8000](http://localhost:8000/).
 
 ```sh
 python3 -m http.server 8000
@@ -16,7 +16,8 @@ python3 -m http.server 8000
 
 - [`index.html`](index.html) contains the event details, schedule, and FAQ.
 - [`styles.css`](styles.css) defines the layout, typography, and color palette.
-- [`app.js`](app.js) runs the countdown, snowfall, and mobile navigation.
+- [`app.js`](app.js) runs the countdown, 2D snow, and mobile navigation.
+- [`snow-three.js`](snow-three.js) renders the drifting snowflakes with Three.js.
 - [`assets/cracklehacks-2026.ics`](assets/cracklehacks-2026.ics) is the calendar download.
 
 GitHub Pages serves the static site from the root of `main`.

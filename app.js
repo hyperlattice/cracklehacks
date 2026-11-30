@@ -123,6 +123,12 @@ if (snowContext) {
   syncSnowAnimation();
 }
 
+import('./snow-three.js')
+  .then(({ startSnowflakes }) => startSnowflakes(snow))
+  .catch(() => {
+    // The 2D snow still runs if the Three.js module or WebGL renderer is unavailable.
+  });
+
 const menuToggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.main-nav');
 
