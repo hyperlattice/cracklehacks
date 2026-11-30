@@ -36,13 +36,90 @@ updateCountdown();
 const snow = document.querySelector('.snow');
 const snowToggle = document.querySelector('.snow-toggle');
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
-let snowEnabled = !motionPreference.matches;
+const snowContext = snow.getContext('2d');
+let snowEnabled = Boolean(snowContext) && !motionPreference.matches;
+let snowWidth = 0;
+let snowHeight = 0;
+let flakes = [];
+let snowFrame;
+let lastFrameTime;
+
+function makeFlake(initial = false) {
+  const depth = Math.random() ** 2;
+  const radius = .55 + depth * 2.45;
+  return {
+    x: Math.random() * snowWidth,
+    y: initial ? Math.random() * snowHeight : -radius * 4,
+    depth,
+    radius,
+    speed: 17 + depth * 47 + Math.random() * 9,
+    sway: Math.random() * Math.PI * 2,
+    opacity: .23 + depth * .46 + Math.random() * .16,
+  };
+}
+
+function resizeSnow() {
+  const {width, height} = snow.getBoundingClientRect();
+  if (width === snowWidth && height === snowHeight) return;
+
+  snowWidth = width;
+  snowHeight = height;
+  const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+  snow.width = Math.round(width * pixelRatio);
+  snow.height = Math.round(height * pixelRatio);
+  snowContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+  const count = Math.max(42, Math.min(145, Math.round(width * height / 6200)));
+  flakes = Array.from({length: count}, () => makeFlake(true));
+}
+
+function drawSnow(time) {
+  const elapsed = Math.min((time - (lastFrameTime ?? time)) / 1000, .05);
+  lastFrameTime = time;
+  const wind = 7 + Math.sin(time / 2900) * 10;
+
+  snowContext.clearRect(0, 0, snowWidth, snowHeight);
+  snowContext.fillStyle = '#edf7ee';
+  snowContext.shadowColor = '#e2f1e7';
+  for (let index = 0; index < flakes.length; index++) {
+    const flake = flakes[index];
+    flake.sway += elapsed * (1 + flake.depth);
+    flake.x += elapsed * (wind * (.5 + flake.depth) + Math.sin(flake.sway) * (8 + 14 * flake.depth));
+    flake.y += elapsed * flake.speed;
+    if (flake.y > snowHeight + 12) {
+      flakes[index] = makeFlake();
+      continue;
+    }
+    if (flake.x > snowWidth + 12) flake.x = -12;
+    if (flake.x < -12) flake.x = snowWidth + 12;
+
+    snowContext.globalAlpha = flake.opacity;
+    snowContext.shadowBlur = flake.depth > .55 ? flake.radius * 1.9 : 0;
+    snowContext.beginPath();
+    snowContext.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+    snowContext.fill();
+  }
+
+  snowFrame = requestAnimationFrame(drawSnow);
+}
+
+function syncSnowAnimation() {
+  if (snowEnabled && !document.hidden) {
+    resizeSnow();
+    if (snowFrame === undefined) snowFrame = requestAnimationFrame(drawSnow);
+    return;
+  }
+
+  cancelAnimationFrame(snowFrame);
+  snowFrame = undefined;
+  lastFrameTime = undefined;
+}
 
 function renderSnow() {
-  document.body.classList.toggle('snow-off', !snowEnabled);
+  snow.hidden = !snowEnabled;
   snowToggle.setAttribute('aria-pressed', String(snowEnabled));
-  snowToggle.disabled = motionPreference.matches;
+  snowToggle.disabled = !snowContext || motionPreference.matches;
   snowToggle.title = motionPreference.matches ? 'Snowfall is disabled by your motion preference' : 'Toggle snowfall';
+  syncSnowAnimation();
 }
 
 snowToggle.addEventListener('click', () => {
@@ -50,29 +127,14 @@ snowToggle.addEventListener('click', () => {
   renderSnow();
 });
 motionPreference.addEventListener('change', () => {
-  snowEnabled = !motionPreference.matches;
+  snowEnabled = Boolean(snowContext) && !motionPreference.matches;
   renderSnow();
 });
+document.addEventListener('visibilitychange', syncSnowAnimation);
+new ResizeObserver(() => {
+  if (snowEnabled) resizeSnow();
+}).observe(snow);
 renderSnow();
-
-for (let index = 0; index < 32; index++) {
-  const flake = document.createElement('i');
-  flake.style.setProperty('--x', Math.random() * 100 + '%');
-  flake.style.setProperty('--size', 2 + Math.random() * 3 + 'px');
-  flake.style.setProperty('--speed', 7 + Math.random() * 10 + 's');
-  flake.style.setProperty('--delay', -Math.random() * 16 + 's');
-  snow.append(flake);
-}
-
-const garland = document.querySelector('.garland');
-const bulbColors = ['#ff767b', '#ffdc93', '#91e3b7', '#98cbfa'];
-for (let index = 0; index < 13; index++) {
-  const bulb = document.createElement('i');
-  bulb.style.setProperty('--bulb', bulbColors[index % bulbColors.length]);
-  bulb.style.setProperty('--delay', -(index % 4) * .55 + 's');
-  bulb.style.setProperty('--drop', 7 + 13 * Math.sin(Math.PI * (index + .5) / 13) + 'px');
-  garland.append(bulb);
-}
 
 const menuToggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.main-nav');
