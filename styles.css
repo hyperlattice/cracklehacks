@@ -38,21 +38,17 @@ h3 { font-size: 1.7rem; line-height: 1.08 }
 .main-nav a { font-weight: 600; font-size: .95rem; color: var(--muted); transition: color .2s }
 .main-nav a:hover { color: var(--white) }
 .header-actions { gap: 10px }
-.button, .snow-toggle, .menu-toggle {
+.button, .menu-toggle {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   white-space: nowrap; min-height: 44px; border: 1px solid transparent; border-radius: 4px;
   padding: .65rem 1rem; font-weight: 700; font-size: .9rem;
   transition: transform .2s, background .2s, border-color .2s;
 }
-.button:hover, .snow-toggle:not(:disabled):hover, .menu-toggle:hover { transform: translateY(-2px) }
+.button:hover, .menu-toggle:hover { transform: translateY(-2px) }
 .button-red { background: var(--red); color: #fff; border-color: #c24c60 }
 .button-red:hover { background: var(--red-hover) }
-.button-outline, .snow-toggle, .menu-toggle { border-color: var(--line); background: var(--ink); color: var(--white) }
-.button-outline:hover, .snow-toggle:not(:disabled):hover, .menu-toggle:hover { background: #1b3023; border-color: #648570 }
-.snow-toggle { color: var(--muted); gap: .48rem }
-.snow-toggle::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1px solid currentColor }
-.snow-toggle[aria-pressed="true"]::before { background: var(--green); border-color: var(--green) }
-.snow-toggle:disabled { cursor: default }
+.button-outline, .menu-toggle { border-color: var(--line); background: var(--ink); color: var(--white) }
+.button-outline:hover, .menu-toggle:hover { background: #1b3023; border-color: #648570 }
 .menu-toggle { display: none; width: 44px; padding: 0; font-size: 1.2rem }
 
 .hero { position: relative; isolation: isolate; overflow: hidden; background: #101912; padding-block: 27px }
@@ -177,7 +173,6 @@ footer { border-top: 1px solid var(--line); background: #090b09 }
 }
 @media (max-width: 350px) {
   .header-inner { gap: 10px }
-  .snow-toggle { padding-inline: .55rem }
   .countdown-values { gap: 5px }
   .countdown-values > div { min-width: 56px }
   .info-inner span { font-size: .78rem }

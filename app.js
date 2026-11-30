@@ -34,10 +34,8 @@ if (Date.now() < deadline) timer = setInterval(updateCountdown, 1000);
 updateCountdown();
 
 const snow = document.querySelector('.snow');
-const snowToggle = document.querySelector('.snow-toggle');
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 const snowContext = snow.getContext('2d');
-let snowEnabled = Boolean(snowContext) && !motionPreference.matches;
 let snowWidth = 0;
 let snowHeight = 0;
 let flakes = [];
@@ -72,9 +70,7 @@ function resizeSnow() {
   flakes = Array.from({length: count}, () => makeFlake(true));
 }
 
-function drawSnow(time) {
-  const elapsed = Math.min((time - (lastFrameTime ?? time)) / 1000, .05);
-  lastFrameTime = time;
+function drawSnow(time, elapsed) {
   const wind = 7 + Math.sin(time / 2900) * 10;
 
   snowContext.clearRect(0, 0, snowWidth, snowHeight);
@@ -98,43 +94,34 @@ function drawSnow(time) {
     snowContext.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
     snowContext.fill();
   }
+}
 
-  snowFrame = requestAnimationFrame(drawSnow);
+function animateSnow(time) {
+  const elapsed = Math.min((time - (lastFrameTime ?? time)) / 1000, .05);
+  lastFrameTime = time;
+  drawSnow(time, elapsed);
+  snowFrame = requestAnimationFrame(animateSnow);
 }
 
 function syncSnowAnimation() {
-  if (snowEnabled && !document.hidden) {
-    resizeSnow();
-    if (snowFrame === undefined) snowFrame = requestAnimationFrame(drawSnow);
+  resizeSnow();
+  if (!document.hidden && !motionPreference.matches) {
+    if (snowFrame === undefined) snowFrame = requestAnimationFrame(animateSnow);
     return;
   }
 
-  cancelAnimationFrame(snowFrame);
+  if (snowFrame !== undefined) cancelAnimationFrame(snowFrame);
   snowFrame = undefined;
   lastFrameTime = undefined;
+  drawSnow(0, 0);
 }
 
-function renderSnow() {
-  snow.hidden = !snowEnabled;
-  snowToggle.setAttribute('aria-pressed', String(snowEnabled));
-  snowToggle.disabled = !snowContext || motionPreference.matches;
-  snowToggle.title = motionPreference.matches ? 'Snowfall is disabled by your motion preference' : 'Toggle snowfall';
+if (snowContext) {
+  motionPreference.addEventListener('change', syncSnowAnimation);
+  document.addEventListener('visibilitychange', syncSnowAnimation);
+  new ResizeObserver(syncSnowAnimation).observe(snow);
   syncSnowAnimation();
 }
-
-snowToggle.addEventListener('click', () => {
-  snowEnabled = !snowEnabled;
-  renderSnow();
-});
-motionPreference.addEventListener('change', () => {
-  snowEnabled = Boolean(snowContext) && !motionPreference.matches;
-  renderSnow();
-});
-document.addEventListener('visibilitychange', syncSnowAnimation);
-new ResizeObserver(() => {
-  if (snowEnabled) resizeSnow();
-}).observe(snow);
-renderSnow();
 
 const menuToggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.main-nav');
