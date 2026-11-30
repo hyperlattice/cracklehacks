@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10192e">
+  <meta name="description" content="CrackleHacks is a global online hackathon for high school students, December 20–30, 2026. This year's theme is Plants.">
+  <title>CrackleHacks 2026 · Winter Hackathon</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a href="#top" class="brand"><span class="brand-icon" aria-hidden="true">✦</span> Crackle<span>Hacks</span></a>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="#challenge">Challenge</a><a href="#schedule">Schedule</a><a href="#prizes">Prizes</a><a href="#faq">FAQ</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="snow-toggle" aria-label="Snow animation" aria-pressed="true" title="Toggle snowfall">❄</button>
+        <a class="button button-red header-join" href="https://cracklehacks.devpost.com/">Join on Devpost</a>
+        <button type="button" class="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="snow" aria-hidden="true"></div>
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow hero-kicker"><span aria-hidden="true">✧</span> DEC 20–30, 2026 <span class="kicker-divider"></span> ONLINE HACKATHON</div>
+          <h1 id="hero-title">Crackle<span>Hacks</span><span class="hero-year">2026<span aria-hidden="true">✦</span></span></h1>
+          <p class="hero-description">A holiday hackathon for high school makers. Spend winter break building something unexpected, inspired by this year’s theme: <strong>Plants.</strong></p>
+          <div class="hero-actions">
+            <a class="button button-red" href="https://cracklehacks.devpost.com/"><span aria-hidden="true">✦</span> Join the hackathon</a>
+            <a class="button button-outline" href="#challenge">Explore the challenge</a>
+          </div>
+          <div class="countdown">
+            <p class="eyebrow" id="countdown-label"><span aria-hidden="true">◷</span> <span id="countdown-status">KICKOFF COUNTDOWN</span></p>
+            <div class="countdown-values" aria-labelledby="countdown-label">
+              <div><b id="days">--</b><span>DAYS</span></div><div><b id="hours">--</b><span>HRS</span></div><div><b id="minutes">--</b><span>MINS</span></div><div><b id="seconds">--</b><span>SECS</span></div>
+            </div>
+          </div>
+        </div>
+        <figure class="hero-art">
+          <div class="garland" aria-hidden="true"></div>
+          <div class="art-window">
+            <img src="assets/winter-tree.webp" alt="Pixel-art Christmas tree with colorful lights and presents in a snowy forest" width="1024" height="1024" fetchpriority="high">
+            <span class="art-sparkle one" aria-hidden="true">✦</span><span class="art-sparkle two" aria-hidden="true">✧</span><span class="art-sparkle three" aria-hidden="true">✦</span>
+          </div>
+          <figcaption><span aria-hidden="true">❄</span> THE WINTER WORKSHOP</figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="info-strip">
+      <div class="shell info-inner">
+        <span><b aria-hidden="true">◎</b> Global &amp; online</span><span><b aria-hidden="true">✦</b> High school students 13+</span><span><b aria-hidden="true">❄</b> All skill levels</span><span><b aria-hidden="true">✧</b> Solo or in teams</span>
+      </div>
+    </div>
+    <section id="challenge" class="section challenge">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow"><span aria-hidden="true">✦</span> THE CHALLENGE</p>
+          <h2>Let it <em>grow.</em></h2>
+          <p>Build an original project that uses plants in a meaningful or creative way. See where one of these ideas takes you.</p>
+        </div>
+        <div class="idea-grid">
+          <article class="idea-card leaf"><span class="card-icon" aria-hidden="true">⌕</span><h3>Plant detective</h3><p>Help people identify the plants they find and learn how to care for them.</p></article>
+          <article class="idea-card berry"><span class="card-icon" aria-hidden="true">◇</span><h3>Smart garden</h3><p>Prototype a sensor or tool that helps a garden thrive through the seasons.</p></article>
+          <article class="idea-card gold"><span class="card-icon" aria-hidden="true">✥</span><h3>Botanical games</h3><p>Build a game where growing plants changes how players explore or solve puzzles.</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="schedule" class="section schedule">
+      <div class="shell split">
+        <div class="section-heading">
+          <p class="eyebrow"><span aria-hidden="true">◷</span> THE SCHEDULE</p>
+          <h2>Make time<br>to <em>make things.</em></h2>
+          <p>Find your team or plan a solo project, then build during the official event window.</p>
+          <a href="assets/cracklehacks-2026.ics" download class="button button-light">Add to calendar</a>
+        </div>
+        <ol class="timeline">
+          <li><div class="date-chip"><span>DEC</span><b>20</b></div><div><h3>Kickoff</h3><p>Start building at 11:15 AM ET.</p></div></li>
+          <li><div class="date-chip"><span>DEC</span><b>20–30</b></div><div><h3>Build &amp; experiment</h3><p>Prototype, test your idea, and record a short demo.</p></div></li>
+          <li><div class="date-chip"><span>DEC</span><b>30</b></div><div><h3>Submit on Devpost</h3><p>Turn in your project by 5:00 PM ET.</p></div></li>
+        </ol>
+      </div>
+    </section>
+    <section id="prizes" class="prizes">
+      <div class="shell prize-panel">
+        <span class="prize-star" aria-hidden="true">✦</span>
+        <div><p class="eyebrow">FIRST PLACE OVERALL</p><h2>$20 cash prize</h2><p>Projects are judged on creativity, technical implementation, impact and relevance to the theme, and design and presentation.</p></div>
+        <a class="button button-outline" href="https://cracklehacks.devpost.com/#prizes">See prizes on Devpost</a>
+      </div>
+    </section>
+    <section id="faq" class="section faq">
+      <div class="shell split">
+        <div class="section-heading">
+          <p class="eyebrow"><span aria-hidden="true">✧</span> BEFORE YOU BUILD</p>
+          <h2>Quick <em>answers.</em></h2>
+          <a class="text-link" href="https://cracklehacks.devpost.com/rules">Read the official rules</a>
+        </div>
+        <div class="questions">
+          <details name="faq"><summary>Who can participate?</summary><p>CrackleHacks is online and open to high school students ages 13 and up, subject to the eligibility rules on Devpost. Beginners are welcome.</p></details>
+          <details name="faq"><summary>Do I need a team?</summary><p>You can build solo or team up with other eligible participants.</p></details>
+          <details name="faq"><summary>What should I submit?</summary><p>Include a project name and description, a link to your source code, a 2–3 minute demo video, project images, and a list of technologies used. Credit any third-party resources.</p></details>
+          <details name="faq"><summary>Can I use any tools?</summary><p>Yes. Choose your own languages, frameworks, and tools. Your project must be original, relate to Plants, and be developed during the hackathon.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="shell footer-inner"><a href="#top" class="brand"><span class="brand-icon" aria-hidden="true">✦</span> Crackle<span>Hacks</span></a><p>December 20–30, 2026 · Hosted by Hyperlattice</p><a href="https://cracklehacks.devpost.com/" class="button button-red">Join on Devpost</a></div>
+  </footer>
+</body>
+</html>

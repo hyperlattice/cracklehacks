@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CrackleHacks//Winter Hackathon//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:cracklehacks-2026@cracklehacks.devpost.com
+DTSTAMP:20261130T120000Z
+DTSTART:20261220T161500Z
+DTEND:20261230T220000Z
+SUMMARY:CrackleHacks 2026
+DESCRIPTION:Online high school hackathon. Theme: Plants.
+LOCATION:Online
+URL:https://cracklehacks.devpost.com/
+END:VEVENT
+END:VCALENDAR
