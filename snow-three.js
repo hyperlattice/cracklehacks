@@ -39,13 +39,21 @@ export function startSnowflakes(backgroundCanvas) {
   const context = canvas.getContext('webgl2', { alpha: true, powerPreference: 'low-power' });
   if (!context) return;
 
-  const renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true });
+  const renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true, antialias: true });
   renderer.setClearColor(0x000000, 0);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(36, 1, .1, 40);
   camera.position.z = 16;
 
+  const ambientLight = new THREE.AmbientLight(0xd9ece0, 1.3);
+  const keyLight = new THREE.DirectionalLight(0xf7f4e8, 1.8);
+  keyLight.position.set(5, 8, 10);
+  const rimLight = new THREE.DirectionalLight(0x9bc4ab, 0.9);
+  rimLight.position.set(-6, -4, 6);
+  scene.add(ambientLight, keyLight, rimLight);
+
   const geometry = new THREE.PlaneGeometry();
+  const crystalGeometry = new THREE.OctahedronGeometry(0.18, 0);
   const texture = snowflakeTexture();
   const layers = [
     { z: -4, size: .44, opacity: .29, speed: .29 },
@@ -63,24 +71,48 @@ export function startSnowflakes(backgroundCanvas) {
     }),
   }));
 
-  const flakes = Array.from({ length: 31 }, (_, index) => {
-    const layer = layers[Math.min(Math.floor(index / 12), layers.length - 1)];
-    const mesh = new THREE.Mesh(geometry, layer.material);
-    mesh.scale.setScalar(layer.size * (.74 + Math.random() * .52));
-    mesh.position.z = layer.z + Math.random() - .5;
+  const crystalMaterial = new THREE.MeshStandardMaterial({
+    color: 0xeaf7ef,
+    emissive: 0x3b5241,
+    emissiveIntensity: 0.35,
+    roughness: 0.22,
+    metalness: 0.15,
+    transparent: true,
+    opacity: 0.62,
+    flatShading: true,
+  });
+
+  const flakes = Array.from({ length: 40 }, (_, index) => {
+    const isCrystal = index >= 31;
+    const layer = layers[Math.min(Math.floor((index % 31) / 12), layers.length - 1)];
+    const mesh = isCrystal
+      ? new THREE.Mesh(crystalGeometry, crystalMaterial)
+      : new THREE.Mesh(geometry, layer.material);
+
+    if (isCrystal) {
+      const scale = 0.65 + Math.random() * 0.85;
+      mesh.scale.set(scale * 0.85, scale * 1.25, scale * 0.85);
+      mesh.position.z = -3 + Math.random() * 6.5;
+    } else {
+      mesh.scale.setScalar(layer.size * (.74 + Math.random() * .52));
+      mesh.position.z = layer.z + Math.random() - .5;
+    }
     mesh.rotation.z = Math.random() * Math.PI * 2;
     scene.add(mesh);
     return {
       mesh,
-      speed: layer.speed * (.78 + Math.random() * .45),
+      isCrystal,
+      speed: (isCrystal ? 0.36 : layer.speed) * (.78 + Math.random() * .45),
       phase: Math.random() * Math.PI * 2,
-      spin: (Math.random() - .5) * .65,
+      spin: (Math.random() - .5) * (isCrystal ? 1.3 : .65),
       halfWidth: 0,
       halfHeight: 0,
     };
   });
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const pointerTarget = { x: 0, y: 0 };
+  const pointerCurrent = { x: 0, y: 0 };
   let inView = true;
   let lastFrame;
   let animationTime = 0;
@@ -93,14 +125,29 @@ export function startSnowflakes(backgroundCanvas) {
     animationTime += elapsed;
     const wind = .09 + Math.sin(animationTime * .56) * .22;
 
+    if (!reducedMotion.matches) {
+      const smoothing = 1 - Math.exp(-elapsed * 5);
+      pointerCurrent.x += (pointerTarget.x - pointerCurrent.x) * smoothing;
+      pointerCurrent.y += (pointerTarget.y - pointerCurrent.y) * smoothing;
+      camera.position.x = pointerCurrent.x * 0.9;
+      camera.position.y = pointerCurrent.y * 0.55;
+      camera.lookAt(0, 0, 0);
+    }
+
     for (const flake of flakes) {
-      const { mesh, halfWidth, halfHeight, phase } = flake;
+      const { mesh, halfWidth, halfHeight, phase, isCrystal } = flake;
       if (!mesh.visible) continue;
 
       const sway = animationTime * 1.15 + phase;
       mesh.position.x += (wind + Math.sin(sway) * .42) * elapsed;
       mesh.position.y -= flake.speed * elapsed;
-      mesh.rotation.set(Math.sin(sway) * .6, Math.cos(sway * .8) * .82, mesh.rotation.z + flake.spin * elapsed);
+      if (isCrystal) {
+        mesh.rotation.x += flake.spin * 0.85 * elapsed;
+        mesh.rotation.y += flake.spin * 1.1 * elapsed;
+        mesh.rotation.z += flake.spin * 0.5 * elapsed;
+      } else {
+        mesh.rotation.set(Math.sin(sway) * .6, Math.cos(sway * .8) * .82, mesh.rotation.z + flake.spin * elapsed);
+      }
       if (mesh.position.y < -halfHeight - .5) {
         mesh.position.y = halfHeight + .5;
         mesh.position.x = (Math.random() * 2 - 1) * halfWidth;
@@ -157,6 +204,21 @@ export function startSnowflakes(backgroundCanvas) {
     inView = entry.isIntersecting;
     syncAnimation();
   }).observe(backgroundCanvas);
+  const hero = backgroundCanvas.parentElement;
+  if (hero) {
+    hero.addEventListener('pointermove', event => {
+      if (reducedMotion.matches || event.pointerType === 'touch') return;
+      const rect = hero.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      pointerTarget.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      pointerTarget.y = -(((event.clientY - rect.top) / rect.height) * 2 - 1);
+    }, { passive: true });
+    hero.addEventListener('pointerleave', () => {
+      pointerTarget.x = 0;
+      pointerTarget.y = 0;
+    });
+  }
+
   document.addEventListener('visibilitychange', syncAnimation);
   reducedMotion.addEventListener('change', syncAnimation);
   syncAnimation();
