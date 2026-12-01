@@ -26,7 +26,15 @@ function updateCountdown() {
   ];
   timeFields.forEach((field, index) => {
     const value = String(values[index]).padStart(2, '0');
-    if (field.textContent !== value) field.textContent = value;
+    if (field.textContent !== value) {
+      const hadValue = field.textContent !== '--';
+      field.textContent = value;
+      if (hadValue) {
+        field.classList.remove('is-ticking');
+        void field.offsetWidth;
+        field.classList.add('is-ticking');
+      }
+    }
   });
 }
 
@@ -145,3 +153,31 @@ trailMap.addEventListener('keydown', event => {
     trailMap.querySelector('summary').focus();
   }
 });
+
+function attach3DTilt(selector, maxTilt = 7) {
+  for (const card of document.querySelectorAll(selector)) {
+    card.addEventListener('pointermove', event => {
+      if (motionPreference.matches || event.pointerType === 'touch') return;
+      const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const px = (event.clientX - rect.left) / rect.width;
+      const py = (event.clientY - rect.top) / rect.height;
+      const ry = (px - .5) * maxTilt * 2;
+      const rx = (.5 - py) * maxTilt * 2;
+      card.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+      card.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+      card.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
+      card.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
+      card.style.setProperty('--glare', '1');
+    });
+
+    card.addEventListener('pointerleave', () => {
+      card.style.removeProperty('--rx');
+      card.style.removeProperty('--ry');
+      card.style.removeProperty('--glare');
+    });
+  }
+}
+
+attach3DTilt('.idea-note', 6);
+attach3DTilt('.prize-note', 4.5);

@@ -69,8 +69,22 @@ summary::-webkit-details-marker { display: none }
   border-radius: 40% 45% 40% 45% / 12% 10% 13% 12%;
   font-weight: 700;
 }
-.button-primary { color: var(--forest); background: var(--snow); border-color: transparent }
-.button-primary:hover { background: #e1ddce }
+.button-primary {
+  color: var(--forest);
+  background: var(--snow);
+  border-color: transparent;
+  box-shadow: 0 5px 0 #c5c0b1, 0 12px 24px rgba(13, 18, 14, .28);
+  transform: translateY(0);
+}
+.button-primary:hover {
+  background: #e9e4d6;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #c5c0b1, 0 16px 28px rgba(13, 18, 14, .34);
+}
+.button-primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #c5c0b1, 0 5px 12px rgba(13, 18, 14, .22);
+}
 .button-primary:focus-visible { outline-color: var(--snow) }
 
 main { overflow: clip }
@@ -106,12 +120,33 @@ h1 > span { display: inline-block; transform: rotate(-4deg); margin-left: .02em 
 .hero-description { max-width: 28rem; margin-inline: auto; color: #deded2; font-size: 1.08rem }
 .hero-description strong { color: var(--snow) }
 .hero-actions { margin-top: 1.6rem }
-.countdown { margin-top: 1.65rem }
+.countdown { margin-top: 1.65rem; perspective: 700px }
 .countdown .eyebrow { color: #deded2; letter-spacing: .05em }
-.countdown-values { display: flex; justify-content: center; gap: clamp(.85rem, 3vw, 1.6rem); margin-top: .4rem }
-.countdown-values > div { display: grid; justify-items: center; min-width: 2.6rem }
-.countdown-values b { font-size: 1.5rem; line-height: 1.1; font-weight: 600; font-variant-numeric: tabular-nums }
-.countdown-values span { font-size: .75rem; letter-spacing: .06em; color: #deded2 }
+.countdown-values { display: flex; justify-content: center; gap: clamp(.65rem, 2.5vw, 1.2rem); margin-top: .65rem; transform-style: preserve-3d }
+.countdown-values > div {
+  display: grid;
+  justify-items: center;
+  min-width: 3.6rem;
+  padding: .55rem .7rem .5rem;
+  border: 1px solid rgba(243, 239, 227, .18);
+  border-radius: 10px;
+  background: linear-gradient(160deg, rgba(243, 239, 227, .12), rgba(243, 239, 227, .03));
+  box-shadow: 0 6px 0 rgba(14, 19, 15, .45), 0 12px 24px rgba(10, 14, 11, .28), inset 0 1px 0 rgba(255, 255, 255, .16);
+  backdrop-filter: blur(6px);
+  transform-style: preserve-3d;
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.countdown-values > div:hover {
+  transform: translateY(-3px) rotateX(8deg);
+  box-shadow: 0 9px 0 rgba(14, 19, 15, .45), 0 16px 28px rgba(10, 14, 11, .35), inset 0 1px 0 rgba(255, 255, 255, .22);
+}
+.countdown-values b { font-size: 1.5rem; line-height: 1.1; font-weight: 600; font-variant-numeric: tabular-nums; transform: translateZ(10px) }
+.countdown-values b.is-ticking { animation: digitFlip .32s cubic-bezier(.22, 1, .36, 1) }
+.countdown-values span { font-size: .7rem; letter-spacing: .08em; color: #deded2; margin-top: .15rem; transform: translateZ(6px) }
+@keyframes digitFlip {
+  0% { transform: translateZ(10px) rotateX(55deg); opacity: .65 }
+  100% { transform: translateZ(10px) rotateX(0deg); opacity: 1 }
+}
 .snow, .woodland { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
 .snow-three { opacity: .75 }
 .woodland { overflow: hidden }
@@ -194,8 +229,36 @@ h1 > span { display: inline-block; transform: rotate(-4deg); margin-left: .02em 
 }
 .event-facts li::before { content: ""; display: inline-block; width: .33rem; height: .33rem; margin-right: .55rem; background: currentColor; transform: rotate(45deg); vertical-align: .17em }
 
-.idea-notes { display: grid; gap: 1.55rem }
-.idea-note { padding-left: 1.25rem; border-left: 1px solid var(--line) }
+.idea-notes { display: grid; gap: 1.35rem; perspective: 950px }
+.idea-note {
+  position: relative;
+  padding: 1.15rem 1.35rem;
+  border: 1px solid rgba(163, 166, 150, .55);
+  border-left: 3px solid var(--forest);
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .62), rgba(237, 232, 218, .48));
+  box-shadow: 0 6px 0 rgba(43, 51, 43, .08), 0 14px 28px rgba(37, 46, 39, .08);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--tz, 0px));
+  transition: transform .18s ease-out, box-shadow .18s ease-out;
+  will-change: transform;
+}
+.idea-note::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .42), transparent 62%);
+  opacity: var(--glare, 0);
+  transition: opacity .22s ease;
+  pointer-events: none;
+}
+.idea-note:hover {
+  --tz: 8px;
+  box-shadow: 0 10px 0 rgba(43, 51, 43, .1), 0 22px 36px rgba(37, 46, 39, .14);
+}
+.idea-note h3 { transform: translateZ(14px) }
+.idea-note p { transform: translateZ(8px) }
 .idea-note:nth-child(2) { margin-left: clamp(.5rem, 3vw, 2.75rem) }
 .idea-note p, .timeline p { margin-top: .35rem; color: var(--muted) }
 
@@ -204,14 +267,47 @@ h1 > span { display: inline-block; transform: rotate(-4deg); margin-left: .02em 
 .timeline { list-style: none; padding: 0; margin: 0; display: grid }
 .timeline li { display: flex; align-items: flex-start; gap: 1.1rem; padding-block: 1rem; border-bottom: 1px solid var(--line) }
 .timeline li:first-child { border-top: 1px solid var(--line) }
-.date-chip { flex: 0 0 4rem; display: grid; justify-items: center; line-height: 1.1 }
+.date-chip {
+  flex: 0 0 4.25rem;
+  display: grid;
+  justify-items: center;
+  padding: .45rem .35rem;
+  border: 1px solid rgba(163, 166, 150, .75);
+  border-radius: 10px;
+  background: var(--snow);
+  box-shadow: 0 4px 0 rgba(43, 51, 43, .14), 0 8px 16px rgba(37, 46, 39, .08);
+  line-height: 1.1;
+  transform: perspective(500px) rotateX(4deg);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.timeline li:hover .date-chip {
+  transform: perspective(500px) rotateX(0deg) translateY(-2px);
+  box-shadow: 0 6px 0 rgba(43, 51, 43, .16), 0 12px 20px rgba(37, 46, 39, .12);
+}
 .date-chip span { font-size: .75rem; font-weight: 700; letter-spacing: .06em }
 .date-chip b { margin-top: .15rem; font: 400 1.45rem/1 var(--display); white-space: nowrap }
 
-.prizes { background: var(--paper); text-align: center }
-.prize-note { width: min(100%, 35rem); margin-inline: auto }
-.prize-note h2 { transform: rotate(-4deg) }
-.prize-note > p:not(.eyebrow) { margin-inline: auto }
+.prizes { background: var(--paper); text-align: center; perspective: 950px }
+.prize-note {
+  position: relative;
+  width: min(100%, 35rem);
+  margin-inline: auto;
+  padding: clamp(1.8rem, 4vw, 2.6rem) clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid rgba(163, 166, 150, .55);
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, .58), rgba(243, 239, 227, .42));
+  box-shadow: 0 8px 0 rgba(43, 51, 43, .09), 0 20px 38px rgba(37, 46, 39, .1);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--tz, 0px));
+  transition: transform .18s ease-out, box-shadow .18s ease-out;
+  will-change: transform;
+}
+.prize-note:hover {
+  --tz: 8px;
+  box-shadow: 0 12px 0 rgba(43, 51, 43, .11), 0 26px 44px rgba(37, 46, 39, .14);
+}
+.prize-note h2 { transform: translateZ(18px) rotate(-4deg) }
+.prize-note > p:not(.eyebrow) { margin-inline: auto; transform: translateZ(10px) }
 .text-link { display: inline-block; margin-top: 1.2rem; text-decoration: underline; text-underline-offset: .22em; font-weight: 600 }
 .text-link:hover { text-decoration-thickness: 2px }
 
@@ -229,7 +325,7 @@ footer { background: var(--forest); color: var(--snow) }
 .footer-inner p { color: #deded2 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .button { transition: background-color .2s ease }
+  .button { transition: background-color .2s ease, transform .16s ease, box-shadow .16s ease }
   @supports (animation-timeline: view()) {
     .hero-copy { animation: recede linear both; animation-timeline: view(); animation-range: exit 0% exit 100% }
     .chapter .section-heading, .idea-notes, .timeline, .prize-note, .questions {
@@ -263,4 +359,9 @@ footer { background: var(--forest); color: var(--snow) }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
+  .button-primary, .countdown-values > div, .idea-note, .date-chip, .prize-note {
+    transition: none;
+    transform: none !important;
+  }
+  .countdown-values b.is-ticking { animation: none }
 }
