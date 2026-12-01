@@ -41,6 +41,7 @@ let snowHeight = 0;
 let flakes = [];
 let snowFrame;
 let lastFrameTime;
+let snowInView = true;
 
 function makeFlake(initial = false) {
   const depth = Math.random() ** 2;
@@ -105,7 +106,7 @@ function animateSnow(time) {
 
 function syncSnowAnimation() {
   resizeSnow();
-  if (!document.hidden && !motionPreference.matches) {
+  if (snowInView && !document.hidden && !motionPreference.matches) {
     if (snowFrame === undefined) snowFrame = requestAnimationFrame(animateSnow);
     return;
   }
@@ -113,13 +114,17 @@ function syncSnowAnimation() {
   if (snowFrame !== undefined) cancelAnimationFrame(snowFrame);
   snowFrame = undefined;
   lastFrameTime = undefined;
-  drawSnow(0, 0);
+  if (snowInView && !document.hidden) drawSnow(0, 0);
 }
 
 if (snowContext) {
   motionPreference.addEventListener('change', syncSnowAnimation);
   document.addEventListener('visibilitychange', syncSnowAnimation);
   new ResizeObserver(syncSnowAnimation).observe(snow);
+  new IntersectionObserver(([entry]) => {
+    snowInView = entry.isIntersecting;
+    syncSnowAnimation();
+  }).observe(snow);
   syncSnowAnimation();
 }
 
@@ -129,22 +134,14 @@ import('./snow-three.js')
     // The 2D snow still runs if the Three.js module or WebGL renderer is unavailable.
   });
 
-const menuToggle = document.querySelector('.menu-toggle');
-const nav = document.querySelector('.main-nav');
+const trailMap = document.querySelector('.trail-map');
 
-function setMenu(open) {
-  nav.classList.toggle('open', open);
-  menuToggle.setAttribute('aria-expanded', String(open));
-  menuToggle.textContent = open ? '×' : '☰';
-}
-
-menuToggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-nav.addEventListener('click', event => {
-  if (event.target.closest('a')) setMenu(false);
+trailMap.addEventListener('click', event => {
+  if (event.target.closest('a')) trailMap.open = false;
 });
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && nav.classList.contains('open')) {
-    setMenu(false);
-    menuToggle.focus();
+trailMap.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && trailMap.open) {
+    trailMap.open = false;
+    trailMap.querySelector('summary').focus();
   }
 });

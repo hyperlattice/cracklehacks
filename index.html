@@ -3,10 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0c0f0d">
+  <meta name="theme-color" content="#252e27">
   <meta name="description" content="CrackleHacks is a global online hackathon for high school students, December 20–30, 2026. This year's theme is Plants.">
-  <title>CrackleHacks 2026 · Winter Hackathon</title>
+  <title>CrackleHacks · Winter Hackathon</title>
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Schoolbell&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -14,26 +17,31 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a href="#top" class="brand">Crackle<span>Hacks</span></a>
-      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-        <a href="#challenge">Challenge</a><a href="#schedule">Schedule</a><a href="#prizes">Prizes</a><a href="#faq">FAQ</a>
-      </nav>
-      <div class="header-actions">
-        <a class="button button-red header-join" href="https://cracklehacks.devpost.com/">Join on Devpost</a>
-        <button type="button" class="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">☰</button>
-      </div>
+      <a href="#top" class="brand">CrackleHacks</a>
+      <details class="trail-map">
+        <summary>Trail map</summary>
+        <nav aria-label="Trail map">
+          <a href="#challenge">Challenge</a>
+          <a href="#schedule">Schedule</a>
+          <a href="#prizes">Prizes</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+      </details>
     </div>
   </header>
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <canvas class="snow" aria-hidden="true"></canvas>
+      <div class="woodland" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
       <div class="shell hero-frame">
         <div class="hero-copy">
-          <h1 id="hero-title">Crackle<span>Hacks</span><span class="hero-year">2026</span></h1>
+          <p class="eyebrow">December 20–30, 2026 · Online</p>
+          <h1 id="hero-title">Crackle<span>Hacks</span></h1>
           <p class="hero-description">A holiday hackathon for high school makers. Spend winter break building something unexpected, inspired by this year’s theme: <strong>Plants.</strong></p>
           <div class="hero-actions">
-            <a class="button button-red" href="https://cracklehacks.devpost.com/">Join the hackathon</a>
-            <a class="button button-outline" href="#challenge">Explore the challenge</a>
+            <a class="button button-primary" href="https://cracklehacks.devpost.com/">Join the hackathon</a>
           </div>
           <div class="countdown">
             <p class="eyebrow" id="countdown-label"><span id="countdown-status">KICKOFF COUNTDOWN</span></p>
@@ -42,53 +50,59 @@
             </div>
           </div>
         </div>
+        <a class="trail-link hero-trail" href="#challenge">Follow the trail</a>
       </div>
     </section>
-    <div class="info-strip">
-      <div class="shell info-inner">
-        <span>Global &amp; online</span><span>High school students 13+</span><span>All skill levels</span><span>Solo or in teams</span>
-      </div>
-    </div>
-    <section id="challenge" class="section challenge">
-      <div class="shell">
+    <section id="challenge" class="chapter challenge" aria-labelledby="challenge-title">
+      <div class="shell chapter-content split">
+        <ul class="event-facts" aria-label="Who can join">
+          <li>High school students 13+</li><li>All skill levels</li><li>Solo or in teams</li><li>Open worldwide</li>
+        </ul>
         <div class="section-heading">
           <p class="eyebrow">THE CHALLENGE</p>
-          <h2>Let it <em>grow.</em></h2>
+          <h2 id="challenge-title">Let it <em>grow.</em></h2>
           <p>Build an original project that uses plants in a meaningful or creative way. See where one of these ideas takes you.</p>
         </div>
-        <div class="idea-grid">
-          <article class="idea-card"><h3>Plant detective</h3><p>Help people identify the plants they find and learn how to care for them.</p></article>
-          <article class="idea-card"><h3>Smart garden</h3><p>Prototype a sensor or tool that helps a garden thrive through the seasons.</p></article>
-          <article class="idea-card"><h3>Botanical games</h3><p>Build a game where growing plants changes how players explore or solve puzzles.</p></article>
+        <div class="idea-notes">
+          <article class="idea-note"><h3>Plant detective</h3><p>Help people identify the plants they find and learn how to care for them.</p></article>
+          <article class="idea-note"><h3>Smart garden</h3><p>Prototype a sensor or tool that helps a garden thrive through the seasons.</p></article>
+          <article class="idea-note"><h3>Botanical games</h3><p>Build a game where growing plants changes how players explore or solve puzzles.</p></article>
         </div>
+        <a class="trail-link" href="#schedule">Find your dates</a>
       </div>
     </section>
-    <section id="schedule" class="section schedule">
-      <div class="shell split">
+    <section id="schedule" class="chapter schedule" aria-labelledby="schedule-title">
+      <div class="shell chapter-content split">
         <div class="section-heading">
           <p class="eyebrow">THE SCHEDULE</p>
-          <h2>Make time<br>to <em>make things.</em></h2>
+          <h2 id="schedule-title">Make time to <em>make things.</em></h2>
           <p>Find your team or plan a solo project, then build during the official event window.</p>
-          <a href="assets/cracklehacks-2026.ics" download class="button button-light">Add to calendar</a>
+          <a href="assets/cracklehacks-2026.ics" download class="text-link">Add to calendar</a>
         </div>
         <ol class="timeline">
           <li><div class="date-chip"><span>DEC</span><b>20</b></div><div><h3>Kickoff</h3><p>Start building at 11:15 AM ET.</p></div></li>
           <li><div class="date-chip"><span>DEC</span><b>20–30</b></div><div><h3>Build &amp; experiment</h3><p>Prototype, test your idea, and record a short demo.</p></div></li>
           <li><div class="date-chip"><span>DEC</span><b>30</b></div><div><h3>Submit on Devpost</h3><p>Turn in your project by 5:00 PM ET.</p></div></li>
         </ol>
+        <a class="trail-link" href="#prizes">See what’s at stake</a>
       </div>
     </section>
-    <section id="prizes" class="prizes">
-      <div class="shell prize-panel">
-        <div><p class="eyebrow">FIRST PLACE OVERALL</p><h2>$20 cash prize</h2><p>Projects are judged on creativity, technical implementation, impact and relevance to the theme, and design and presentation.</p></div>
-        <a class="button button-outline" href="https://cracklehacks.devpost.com/#prizes">See prizes on Devpost</a>
+    <section id="prizes" class="chapter prizes" aria-labelledby="prize-title">
+      <div class="shell chapter-content">
+        <div class="prize-note">
+          <p class="eyebrow">FIRST PLACE OVERALL</p>
+          <h2 id="prize-title">$20 cash prize</h2>
+          <p>Projects are judged on creativity, technical implementation, impact and relevance to the theme, and design and presentation.</p>
+          <a class="text-link" href="https://cracklehacks.devpost.com/#prizes">See prizes on Devpost</a>
+        </div>
+        <a class="trail-link" href="#faq">Read the FAQ</a>
       </div>
     </section>
-    <section id="faq" class="section faq">
-      <div class="shell split">
+    <section id="faq" class="chapter faq" aria-labelledby="faq-title">
+      <div class="shell chapter-content split">
         <div class="section-heading">
           <p class="eyebrow">BEFORE YOU BUILD</p>
-          <h2>Quick <em>answers.</em></h2>
+          <h2 id="faq-title">Quick <em>answers.</em></h2>
           <a class="text-link" href="https://cracklehacks.devpost.com/rules">Read the official rules</a>
         </div>
         <div class="questions">
@@ -101,7 +115,7 @@
     </section>
   </main>
   <footer>
-    <div class="shell footer-inner"><a href="#top" class="brand">Crackle<span>Hacks</span></a><p>December 20–30, 2026 · Hosted by Hyperlattice</p><a href="https://cracklehacks.devpost.com/" class="button button-red">Join on Devpost</a></div>
+    <div class="shell footer-inner"><a href="#top" class="brand">CrackleHacks</a><p>December 20–30, 2026 · Hosted by Hyperlattice</p><a href="https://cracklehacks.devpost.com/" class="button button-primary">Join on Devpost</a></div>
   </footer>
 </body>
 </html>
